@@ -2,6 +2,7 @@
   "name": "secret",
   "version": "1.0.0",
   "scripts": {
+    "main:js": "node --experimental-default-type=module main.js",
     "typecheck": "tsgo --noEmit",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
