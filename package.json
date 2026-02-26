@@ -1,5 +1,5 @@
 {
-  "name": "othello",
+  "name": "secret",
   "version": "1.0.0",
   "scripts": {
     "typecheck": "tsgo --noEmit",
