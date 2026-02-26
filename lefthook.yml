@@ -1,0 +1,6 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - run: oxfmt --no-error-on-unmatched-pattern {staged_files}
+
+    - run: oxlint {staged_files}
