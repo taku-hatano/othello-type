@@ -1,6 +1,6 @@
 import type { BitIndexOf } from "./bit";
 import type { Board, Disk, InitialBoard } from "./board";
-import type { Coord, CoordOf, CoordToIndex } from "./coord";
+import type { Coord, CoordOf, CoordToIndex, IndexToCoordMap } from "./coord";
 import type { IsGameOver } from "./gameOver";
 import type { GetLegalMoveCell } from "./legalMove";
 import type { PlayMove } from "./playMove";
@@ -41,7 +41,11 @@ type PlayMoveAndContinue<State extends GameState, Move extends Coord> =
     : never;
 
 type Play<
-  Move extends LegalMoves<State>,
+  Move extends CoordOf<State["turn"], State["board"]> extends never
+    ? "pass"
+    : CoordOf<State["turn"], State["board"]> extends keyof IndexToCoordMap
+      ? IndexToCoordMap[CoordOf<State["turn"], State["board"]>]
+      : "pass",
   State extends GameState = Othello,
 > = State["status"] extends "finished"
   ? never

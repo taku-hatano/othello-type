@@ -22,7 +22,7 @@ test("セルインデックスから座標文字列に変換できる", () => {
   expectTypeOf<IndexToCoord<44>>().toEqualTypeOf<"e6">();
 });
 
-test("合法手のセルインデックスを座標文字列のユニオンに変換できる", () => {
-  expectTypeOf<CoordOf<"black", InitialBoard>>().toEqualTypeOf<"d3" | "c4" | "f5" | "e6">();
-  expectTypeOf<CoordOf<"white", InitialBoard>>().toEqualTypeOf<"e3" | "f4" | "c5" | "d6">();
+test("合法手のセルインデックスをユニオンで取得できる", () => {
+  expectTypeOf<CoordOf<"black", InitialBoard>>().toEqualTypeOf<19 | 26 | 37 | 44>();
+  expectTypeOf<CoordOf<"white", InitialBoard>>().toEqualTypeOf<20 | 29 | 34 | 43>();
 });

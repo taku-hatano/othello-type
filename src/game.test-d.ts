@@ -2,8 +2,8 @@ import { expectTypeOf, test } from "vitest";
 import type { LegalMoves, Othello, Play, Result, View } from "./game";
 import type { MakeBoard } from "./board";
 
-test("初期盤面の合法手を座標文字列のユニオンで取得できる", () => {
-  expectTypeOf<LegalMoves<Othello>>().toEqualTypeOf<"d3" | "c4" | "f5" | "e6">();
+test("初期盤面の合法手をセルインデックスのユニオンで取得できる", () => {
+  expectTypeOf<LegalMoves<Othello>>().toEqualTypeOf<19 | 26 | 37 | 44>();
 });
 
 test("初手を打つと手番が白に切り替わりゲーム続行中になる", () => {

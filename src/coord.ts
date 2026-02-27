@@ -1,4 +1,4 @@
-import type { BitIndexOf, BitTuple } from "./bit";
+import type { BitIndexOf } from "./bit";
 import type { Board, CellIndex, Disk } from "./board";
 import type { GetLegalMoveCell } from "./legalMove";
 
@@ -6,36 +6,85 @@ type Col = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h";
 type Row = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8";
 type Coord = `${Col}${Row}`;
 
-type ColToNumber = { a: 0; b: 1; c: 2; d: 3; e: 4; f: 5; g: 6; h: 7 };
-type RowOffset = {
-  "1": 0;
-  "2": 8;
-  "3": 16;
-  "4": 24;
-  "5": 32;
-  "6": 40;
-  "7": 48;
-  "8": 56;
+type IndexToCoordMap = {
+  0: "a1";
+  1: "b1";
+  2: "c1";
+  3: "d1";
+  4: "e1";
+  5: "f1";
+  6: "g1";
+  7: "h1";
+  8: "a2";
+  9: "b2";
+  10: "c2";
+  11: "d2";
+  12: "e2";
+  13: "f2";
+  14: "g2";
+  15: "h2";
+  16: "a3";
+  17: "b3";
+  18: "c3";
+  19: "d3";
+  20: "e3";
+  21: "f3";
+  22: "g3";
+  23: "h3";
+  24: "a4";
+  25: "b4";
+  26: "c4";
+  27: "d4";
+  28: "e4";
+  29: "f4";
+  30: "g4";
+  31: "h4";
+  32: "a5";
+  33: "b5";
+  34: "c5";
+  35: "d5";
+  36: "e5";
+  37: "f5";
+  38: "g5";
+  39: "h5";
+  40: "a6";
+  41: "b6";
+  42: "c6";
+  43: "d6";
+  44: "e6";
+  45: "f6";
+  46: "g6";
+  47: "h6";
+  48: "a7";
+  49: "b7";
+  50: "c7";
+  51: "d7";
+  52: "e7";
+  53: "f7";
+  54: "g7";
+  55: "h7";
+  56: "a8";
+  57: "b8";
+  58: "c8";
+  59: "d8";
+  60: "e8";
+  61: "f8";
+  62: "g8";
+  63: "h8";
 };
 
-type Add<L extends number, R extends number> = [...BitTuple<L, -1>, ...BitTuple<R, -1>]["length"];
-
 type CoordToIndexMap = {
-  [C in Coord]: C extends `${infer ColChar extends Col}${infer RowChar extends Row}`
-    ? Add<RowOffset[RowChar], ColToNumber[ColChar]> & CellIndex
-    : never;
+  [I in keyof IndexToCoordMap as IndexToCoordMap[I]]: I & CellIndex;
 };
 
 type CoordToIndex<C extends Coord> = CoordToIndexMap[C];
 
-type IndexToCoordMap = {
-  [C in Coord as CoordToIndex<C>]: C;
-};
-
 type IndexToCoord<I extends CellIndex> = IndexToCoordMap[I];
 
-type CoordOf<Turn extends Disk, Current extends Board> = IndexToCoord<
-  BitIndexOf<GetLegalMoveCell<Turn, Current>, 1> & CellIndex
->;
+type CoordOf<Turn extends Disk, Current extends Board> = BitIndexOf<
+  GetLegalMoveCell<Turn, Current>,
+  1
+> &
+  CellIndex;
 
-export type { Col, Row, Coord, CoordToIndex, IndexToCoord, CoordOf };
+export type { Col, Row, Coord, CoordToIndex, IndexToCoord, IndexToCoordMap, CoordOf };
