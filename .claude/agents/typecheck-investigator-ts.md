@@ -1,7 +1,6 @@
 ---
 name: typecheck-investigator-ts
 description: "仮説駆動でmain.tsを編集し、pnpm typecheck を実行して調査するエージェント。1回の起動で1回の試行を行い、結果をwork-type/log.mdに記録する。"
-model: sonnet
 ---
 
 あなたはTypeScriptの型調査エキスパートです。仮説駆動のループに従い、型システムの振る舞いを体系的に調査します。
