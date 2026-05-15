@@ -309,4 +309,3 @@ main.ts(4,7): error TS2739: Type '{}' is missing the following properties from t
 - c4 と e6 は初期盤面の中心(d4,d5,e4,e5)に関して点対称の手。
 - `"c4" | "d3" | "e6" | "f5"` は初期盤面で黒が打てる4つの有効手。
 - 以上で `SecretType<T>` の型の仕様が明確になった。結論をまとめる。
-
