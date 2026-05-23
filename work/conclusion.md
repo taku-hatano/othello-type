@@ -12,9 +12,9 @@ import type { SecretType } from "./src";
 
 ```ts
 type Play<
-  Move extends LegalMoves<State>,           // 第1引数: 着手
-  State extends GameState = InitialState    // 第2引数: 現局面（省略時は初期局面）
-> = ApplyMove<State, Move>;                 // 戻り値: その手を打った後の新しい GameState
+  Move extends LegalMoves<State>, // 第1引数: 着手
+  State extends GameState = InitialState, // 第2引数: 現局面（省略時は初期局面）
+> = ApplyMove<State, Move>; // 戻り値: その手を打った後の新しい GameState
 ```
 
 - **第1引数 `Move`** は `State` に依存して制約が変わる「動的合法手集合」型。
@@ -59,6 +59,7 @@ type GameState = {
 ### Try 3: `Play<"d3">` (初期局面で黒が d3)
 
 戻り値:
+
 - 黒ビット: 19(d3), 27(d4), 28(e4), 35(d5) → 黒 = {d3, d4, d5, e4}
 - 白ビット: 36(e5)
 - `turn: "white"`、`status: "playing"`
@@ -67,6 +68,7 @@ type GameState = {
 ### Try 5: `Play<"e3", Play<"d3">>` (d3 → e3)
 
 戻り値:
+
 - 黒ビット: 19(d3), 27(d4), 35(d5) → 黒 = {d3, d4, d5}
 - 白ビット: e3, e4, e5（インデックスは省略表示）
 - `turn: "black"`、`status: "playing"`
